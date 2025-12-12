@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs & Internships - EduAid</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='img/logo (2).png') }}" alt="EduAid Logo" class="header-logo">
+            <h1>EduAid</h1>
+        </div>
+        <div class="header-right">
+            <a href="/dashboard" class="btn-back">← Dashboard</a>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <div class="content-container">
+        <div class="page-header">
+            <h2>💼 Jobs & Internships</h2>
+            <p>Discover amazing career opportunities</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search jobs by title, company, or location..." onkeyup="filterItems()">
+        </div>
+
+        <div class="items-grid" id="itemsGrid">
+            {% for j in jobs %}
+            <div class="item-card" data-name="{{ j[1] }}" data-company="{{ j[2] }}" data-location="{{ j[3] }}">
+                <div class="item-header">
+                    <h3>{{ j[1] }}</h3>
+                    <span class="badge badge-job">{{ j[4] }}</span>
+                </div>
+                <div class="item-body">
+                    <p class="item-meta"><strong>Company:</strong> {{ j[2] }}</p>
+                    <p class="item-meta"><strong>Location:</strong> {{ j[3] }}</p>
+                    <p class="item-meta"><strong>Salary:</strong> {{ j[5] }}</p>
+                    <p class="item-description">{{ j[6][:100] }}...</p>
+                </div>
+                <div class="item-footer">
+                    <a href="/job/{{ j[0] }}" class="btn-view">View Details</a>
+                    <button class="btn-save" onclick="saveItem('job', '{{ j[1] }}')">⭐ Save</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 EduAid - Smart Student Opportunity Finder</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

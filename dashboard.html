@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduAid</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='img/logo (2).png') }}" alt="EduAid Logo" class="header-logo">
+            <h1>EduAid</h1>
+        </div>
+        <div class="header-right">
+            <div class="clock" id="liveClock"></div>
+            <span class="user-name">Hello, {{ user_name }}!</span>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="quote-widget">
+            <p id="motivationalQuote" class="quote-text"></p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card stat-scholarships">
+                <div class="stat-icon">🎓</div>
+                <div class="stat-info">
+                    <h3>{{ scholarship_count }}</h3>
+                    <p>Scholarships</p>
+                </div>
+            </div>
+            <div class="stat-card stat-jobs">
+                <div class="stat-icon">💼</div>
+                <div class="stat-info">
+                    <h3>{{ job_count }}</h3>
+                    <p>Jobs & Internships</p>
+                </div>
+            </div>
+            <div class="stat-card stat-courses">
+                <div class="stat-icon">📚</div>
+                <div class="stat-info">
+                    <h3>{{ course_count }}</h3>
+                    <p>Free Courses</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <a href="/scholarships" class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Scholarships</h3>
+                <p>Find funding for your education</p>
+                <span class="feature-arrow">→</span>
+            </a>
+
+            <a href="/jobs" class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Jobs & Internships</h3>
+                <p>Discover career opportunities</p>
+                <span class="feature-arrow">→</span>
+            </a>
+
+            <a href="/courses" class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Free Courses</h3>
+                <p>Learn new skills for free</p>
+                <span class="feature-arrow">→</span>
+            </a>
+
+            <a href="/feedback" class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Feedback Forum</h3>
+                <p>Share your thoughts</p>
+                <span class="feature-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="notification-banner">
+            <span class="notification-icon">🔔</span>
+            <p id="notification">New opportunities added! Check them out now.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 EduAid - Smart Student Opportunity Finder | Empowering Students Worldwide</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

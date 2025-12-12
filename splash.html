@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAid - Smart Student Opportunity Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="splash-body">
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <img src="{{ url_for('static', filename='img/logo (2).png') }}" alt="EduAid Logo" class="splash-logo">
+            <h1 class="splash-title">EduAid</h1>
+            <p class="splash-subtitle">Smart Student Opportunity Finder</p>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <p class="loading-text">Loading your future...</p>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

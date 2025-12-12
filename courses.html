@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Courses - EduAid</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='img/logo (2).png') }}" alt="EduAid Logo" class="header-logo">
+            <h1>EduAid</h1>
+        </div>
+        <div class="header-right">
+            <a href="/dashboard" class="btn-back">← Dashboard</a>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <div class="content-container">
+        <div class="page-header">
+            <h2>📚 Free Online Courses</h2>
+            <p>Learn new skills and advance your career</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search courses by title, platform, or level..." onkeyup="filterItems()">
+        </div>
+
+        <div class="items-grid" id="itemsGrid">
+            {% for c in courses %}
+            <div class="item-card" data-name="{{ c[1] }}" data-platform="{{ c[2] }}" data-level="{{ c[3] }}">
+                <div class="item-header">
+                    <h3>{{ c[1] }}</h3>
+                    <span class="badge badge-course">{{ c[3] }}</span>
+                </div>
+                <div class="item-body">
+                    <p class="item-meta"><strong>Platform:</strong> {{ c[2] }}</p>
+                    <p class="item-meta"><strong>Duration:</strong> {{ c[4] }}</p>
+                    <p class="item-description">{{ c[5][:100] }}...</p>
+                </div>
+                <div class="item-footer">
+                    <a href="/course/{{ c[0] }}" class="btn-view">View Details</a>
+                    <button class="btn-save" onclick="saveItem('course', '{{ c[1] }}')">⭐ Save</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 EduAid - Smart Student Opportunity Finder</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAid – Smart Student Opportunity Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo" alt="EduAid Logo">
+    <h1>EduAid – Smart Student Opportunity Finder</h1>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="dashboard">
+    <h2>🎓 Scholarships</h2>
+    {% if scholarships %}
+      <ul>
+        {% for s in scholarships %}
+        <li><strong>{{ s[1] }}</strong> - {{ s[2] }} (Last date: {{ s[3] }})</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No scholarships available yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="dashboard">
+    <h2>💼 Jobs</h2>
+    {% if jobs %}
+      <ul>
+        {% for j in jobs %}
+        <li><strong>{{ j[1] }}</strong> at {{ j[2] }} - <a href="{{ j[3] }}" target="_blank">Apply</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No jobs available yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="dashboard">
+    <h2>📚 Courses</h2>
+    {% if courses %}
+      <ul>
+        {% for c in courses %}
+        <li><strong>{{ c[1] }}</strong> ({{ c[2] }} - {{ c[3] }}) - <a href="{{ c[4] }}" target="_blank">Join</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No courses available yet.</p>
+    {% endif %}
+  </section>
+
+  <!-- FEEDBACK -->
+  <section class="feedback-section">
+    <h2>💬 Student Feedback</h2>
+    <form action="/add_feedback" method="POST">
+      <input type="text" name="username" placeholder="Your Name" required>
+      <textarea name="message" placeholder="Your feedback..." required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+
+    <div class="feedback-display">
+      {% for fb in feedbacks %}
+        <p><strong>{{ fb[1] }}</strong>: {{ fb[2] }} <em>({{ fb[3] }})</em></p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 EduAid – Smart Student Opportunity Finder | Made with ❤️ using Flask & SQLite</p>
+  </footer>
+</body>
+</html>

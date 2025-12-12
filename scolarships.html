@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarships - EduAid</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='img/logo (2).png') }}" alt="EduAid Logo" class="header-logo">
+            <h1>EduAid</h1>
+        </div>
+        <div class="header-right">
+            <a href="/dashboard" class="btn-back">← Dashboard</a>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <div class="content-container">
+        <div class="page-header">
+            <h2>🎓 Available Scholarships</h2>
+            <p>Find the perfect scholarship to fund your education</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search scholarships by name, amount, or degree..." onkeyup="filterItems()">
+        </div>
+
+        <div class="items-grid" id="itemsGrid">
+            {% for s in scholarships %}
+            <div class="item-card" data-name="{{ s[1] }}" data-degree="{{ s[4] }}" data-amount="{{ s[2] }}">
+                <div class="item-header">
+                    <h3>{{ s[1] }}</h3>
+                    <span class="badge badge-amount">{{ s[2] }}</span>
+                </div>
+                <div class="item-body">
+                    <p class="item-meta"><strong>Degree:</strong> {{ s[4] }}</p>
+                    <p class="item-meta"><strong>Deadline:</strong> {{ s[3] }}</p>
+                    <p class="item-description">{{ s[5][:100] }}...</p>
+                </div>
+                <div class="item-footer">
+                    <a href="/scholarship/{{ s[0] }}" class="btn-view">View Details</a>
+                    <button class="btn-save" onclick="saveItem('scholarship', '{{ s[1] }}')">⭐ Save</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 EduAid - Smart Student Opportunity Finder</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

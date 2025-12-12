@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ scholarship[1] }} - EduAid</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='img/logo (2).png') }}" alt="EduAid Logo" class="header-logo">
+            <h1>EduAid</h1>
+        </div>
+        <div class="header-right">
+            <a href="/scholarships" class="btn-back">← Back</a>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <div class="detail-container">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h2>{{ scholarship[1] }}</h2>
+                <span class="badge badge-large">{{ scholarship[2] }}</span>
+            </div>
+
+            <div class="detail-section">
+                <h3>📋 Overview</h3>
+                <p>{{ scholarship[5] }}</p>
+            </div>
+
+            <div class="detail-section">
+                <h3>🎯 Eligibility Criteria</h3>
+                <p>{{ scholarship[6] }}</p>
+            </div>
+
+            <div class="detail-info-grid">
+                <div class="detail-info-item">
+                    <strong>Degree Level:</strong>
+                    <span>{{ scholarship[4] }}</span>
+                </div>
+                <div class="detail-info-item">
+                    <strong>Application Deadline:</strong>
+                    <span>{{ scholarship[3] }}</span>
+                </div>
+                <div class="detail-info-item">
+                    <strong>Scholarship Amount:</strong>
+                    <span>{{ scholarship[2] }}</span>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <a href="{{ scholarship[7] }}" target="_blank" class="btn-apply">Apply Now</a>
+                <button class="btn-save-detail" onclick="saveItem('scholarship', '{{ scholarship[1] }}')">⭐ Save for Later</button>
+            </div>
+
+            <div class="tips-section">
+                <h3>💡 Application Tips</h3>
+                <ul>
+                    <li>Start your application early to meet the deadline</li>
+                    <li>Gather all required documents before beginning</li>
+                    <li>Proofread your essays multiple times</li>
+                    <li>Ask for recommendation letters well in advance</li>
+                    <li>Follow all instructions carefully</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 EduAid - Smart Student Opportunity Finder</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job[1] }} - EduAid</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='img/logo (2).png') }}" alt="EduAid Logo" class="header-logo">
+            <h1>EduAid</h1>
+        </div>
+        <div class="header-right">
+            <a href="/jobs" class="btn-back">← Back</a>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <div class="detail-container">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h2>{{ job[1] }}</h2>
+                <span class="badge badge-large badge-job">{{ job[4] }}</span>
+            </div>
+
+            <div class="detail-section">
+                <h3>📋 Job Description</h3>
+                <p>{{ job[6] }}</p>
+            </div>
+
+            <div class="detail-section">
+                <h3>✅ Requirements</h3>
+                <p>{{ job[7] }}</p>
+            </div>
+
+            <div class="detail-info-grid">
+                <div class="detail-info-item">
+                    <strong>Company:</strong>
+                    <span>{{ job[2] }}</span>
+                </div>
+                <div class="detail-info-item">
+                    <strong>Location:</strong>
+                    <span>{{ job[3] }}</span>
+                </div>
+                <div class="detail-info-item">
+                    <strong>Type:</strong>
+                    <span>{{ job[4] }}</span>
+                </div>
+                <div class="detail-info-item">
+                    <strong>Compensation:</strong>
+                    <span>{{ job[5] }}</span>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <a href="{{ job[8] }}" target="_blank" class="btn-apply">Apply Now</a>
+                <button class="btn-save-detail" onclick="saveItem('job', '{{ job[1] }}')">⭐ Save for Later</button>
+            </div>
+
+            <div class="tips-section">
+                <h3>💡 Application Tips</h3>
+                <ul>
+                    <li>Tailor your resume to match the job requirements</li>
+                    <li>Write a compelling cover letter</li>
+                    <li>Research the company thoroughly</li>
+                    <li>Prepare for common interview questions</li>
+                    <li>Follow up after applying</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 EduAid - Smart Student Opportunity Finder</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

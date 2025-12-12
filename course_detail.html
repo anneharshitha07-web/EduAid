@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course[1] }} - EduAid</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='img/logo (2).png') }}" alt="EduAid Logo" class="header-logo">
+            <h1>EduAid</h1>
+        </div>
+        <div class="header-right">
+            <a href="/courses" class="btn-back">← Back</a>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </header>
+
+    <div class="detail-container">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h2>{{ course[1] }}</h2>
+                <span class="badge badge-large badge-course">{{ course[3] }}</span>
+            </div>
+
+            <div class="detail-section">
+                <h3>📋 Course Description</h3>
+                <p>{{ course[5] }}</p>
+            </div>
+
+            <div class="detail-section">
+                <h3>🎯 Skills You'll Learn</h3>
+                <p>{{ course[6] }}</p>
+            </div>
+
+            <div class="detail-info-grid">
+                <div class="detail-info-item">
+                    <strong>Platform:</strong>
+                    <span>{{ course[2] }}</span>
+                </div>
+                <div class="detail-info-item">
+                    <strong>Level:</strong>
+                    <span>{{ course[3] }}</span>
+                </div>
+                <div class="detail-info-item">
+                    <strong>Duration:</strong>
+                    <span>{{ course[4] }}</span>
+                </div>
+                <div class="detail-info-item">
+                    <strong>Cost:</strong>
+                    <span>Free</span>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <a href="{{ course[7] }}" target="_blank" class="btn-apply">Enroll Now</a>
+                <button class="btn-save-detail" onclick="saveItem('course', '{{ course[1] }}')">⭐ Save for Later</button>
+            </div>
+
+            <div class="tips-section">
+                <h3>💡 Learning Tips</h3>
+                <ul>
+                    <li>Set aside dedicated time each day for learning</li>
+                    <li>Take notes and practice regularly</li>
+                    <li>Join course discussion forums</li>
+                    <li>Complete all assignments and quizzes</li>
+                    <li>Apply what you learn to real projects</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 EduAid - Smart Student Opportunity Finder</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
